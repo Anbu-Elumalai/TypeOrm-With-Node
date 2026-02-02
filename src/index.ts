@@ -28,9 +28,14 @@ AppDataSource.initialize()
       classTransformer: true,
     });
     console.log("MONGO_URI:", process.env.MONGO_URI);
-    app.get('/test', () => {
+    app.get('/', (req, res) => {
       console.log("🚀 Server running successfully");
-    })
+
+      return res.status(200).json({
+        message: "Server running successfully 🚀"
+      });
+    });
+
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
