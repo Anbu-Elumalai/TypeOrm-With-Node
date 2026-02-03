@@ -12,10 +12,12 @@
     "typescript": "^5.8.2"
   },
   "dependencies": {
+    "amqplib": "^0.10.9",
     "express": "^5.1.0",
     "express-fileupload": "^1.5.2",
     "mongodb": "^6.15.0",
     "multer": "^2.0.2",
+    "nodemailer": "^7.0.13",
     "reflect-metadata": "^0.2.2",
     "routing-controllers": "^0.11.3",
     "typeorm": "0.3.27"

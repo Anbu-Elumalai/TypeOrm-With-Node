@@ -3,10 +3,18 @@ import express from "express";
 import { useExpressServer } from "routing-controllers";
 import { AppDataSource } from "./data-source";
 import fileUpload from 'express-fileupload';
+import { initRabbitMQ } from "./services/rabbitmq.service";
+import startEmailConsumer from "./services/email.consumer.service";
+import whatsAppConsumer from "./services/whatsapp.consumer";
+// import consume from "./services/rabbitmq.service";
 
 AppDataSource.initialize()
-  .then(() => {
+  .then(async() => {
     console.log("✅ Database connected");
+    await initRabbitMQ(); // ⭐ IMPORTANT
+    await startEmailConsumer(); // ⭐ IMPORTANT
+    await whatsAppConsumer(); // ⭐ IMPORTANT
+
     const app = express();
     // Add body parsing middleware with limits to prevent form errors
     app.use(express.json({ limit: '10mb' }));
@@ -28,15 +36,15 @@ AppDataSource.initialize()
       classTransformer: true,
     });
     console.log("MONGO_URI:", process.env.MONGO_URI);
-    app.get('/', (req, res) => {
+    app.get('/', async (req, res) => {
       console.log("🚀 Server running successfully");
-
+      // await consume()
       return res.status(200).json({
         message: "Server running successfully 🚀"
       });
     });
 
-    const PORT = process.env.PORT || 5000;
+    const PORT = process.env.PORT || 8000;
     app.listen(PORT, () => {
       console.log(`🚀 Server running on port ${PORT}`);
     });
