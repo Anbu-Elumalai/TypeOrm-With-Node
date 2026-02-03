@@ -9,7 +9,6 @@ export async function initRabbitMQ() {
   // Exchanges
   await channel.assertExchange("order.events", "topic", { durable: true });
   await channel.assertExchange("whatsapp.exchange", "direct", { durable: true });
-
   console.log("🐇 RabbitMQ connected");
 }
 
